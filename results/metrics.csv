@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,f1,n_emails_total,n_test
+Logistic Regression,0.9904,0.99,0.9919,0.9909,80779,16156
+Naive Bayes,0.9733,0.9943,0.955,0.9742,80779,16156
+Linear SVM,0.9922,0.9918,0.9934,0.9926,80779,16156
