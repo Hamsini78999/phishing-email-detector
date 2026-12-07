@@ -4,21 +4,21 @@ NLP classifier that flags phishing emails and **explains why** by highlighting t
 triggered the alert (e.g. "urgent", "verify account"). Served through a FastAPI REST API and a
 Streamlit demo.
 
-**Live demo:** <add Streamlit link>
+**Live demo:** https://phishing-detector-hamsini.streamlit.app
 
-## Results (20% stratified hold-out test set)
+## Results (20% stratified hold-out test set: 16,156 emails)
 
-Dataset: Kaggle "Phishing Email Dataset" (Enron, Ling, CEAS, Nazario, Nigerian, SpamAssassin) — FILL emails after cleaning and de-duplication.
+Dataset: Kaggle "Phishing Email Dataset" (Enron, Ling, CEAS, Nazario, Nigerian, SpamAssassin): 80,779 emails after cleaning and de-duplication (42,739 phishing, 38,040 safe).
 
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Logistic Regression (deployed) | FILL | FILL | FILL | FILL |
-| Naive Bayes | FILL | FILL | FILL | FILL |
-| Linear SVM | FILL | FILL | FILL | FILL |
+| **Logistic Regression (deployed)** | **99.04%** | 0.990 | 0.992 | **0.991** |
+| Linear SVM | 99.22% | 0.992 | 0.993 | 0.993 |
+| Naive Bayes | 97.33% | 0.994 | 0.955 | 0.974 |
 
-*(copy from `results/metrics.csv`)*
+Linear SVM was marginally better (+0.2%), but Logistic Regression was deployed because it gives probabilities and per-word weights, which makes every prediction explainable. Naive Bayes had the best precision but missed ~4.5% of phishing emails (lowest recall).
 
-![comparison](results/model_comparison.png) ![cm](results/confusion_matrix.png)
+**Limitations:** older public corpora with distinctive phishing vocabulary, so real-world accuracy would be lower; the model uses only email text (no sender, URL or header features).
 
 ## How it works
 1. **Cleaning**: lowercase, links → `url`, email ids → `emailaddr`, numbers → `num`, strip symbols, drop duplicates.
